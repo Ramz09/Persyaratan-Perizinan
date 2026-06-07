@@ -1,0 +1,541 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #001845;
+    --secondary-color: #001845;
+    --accent-color: #f59e0b;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --text-lighter: #9ca3af;
+    --bg-light: #f9fafb;
+    --bg-white: #ffffff;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+
+
+.header {
+    background: transparent;
+    padding: 2rem;
+    text-align: left;
+    box-shadow: none;
+    padding-left: 0px;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.header-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+/* ==================== 
+   MAIN CONTENT
+==================== */
+.main-content {
+    flex: 1;
+    padding: 0;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+}
+
+/* ==================== 
+   TAB CONTENT
+==================== */
+.tab-content {
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+/* ==================== 
+   LEGAL BASIS GRID
+==================== */
+.legal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.legal-grid a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+
+
+.legal-card {
+    background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: var(--transition);
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+}
+
+.legal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #5bae6e;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.legal-grid a .legal-card {
+    height: 100%;
+}
+
+.legal-card:hover {
+    border-color: #5bae6e;
+    background: #5bae6e;
+    color: #ffffff;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.legal-card:hover::before {
+    transform: scaleX(1);
+}
+
+.legal-card:hover .legal-number {
+    background: #ffffff;
+    color: #5bae6e;
+    border: 2px solid #5bae6e;
+}
+
+.legal-card:hover .legal-content h3,
+.legal-card:hover .legal-content p {
+    color: #ffffff;
+}
+
+.legal-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--bg-white);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.legal-content h3 {
+    color: var(--primary-color);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.legal-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    text-align: justify;
+}
+
+/* ==================== 
+   KBLI GRID
+==================== */
+.kbli-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.kbli-code {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--bg-white);
+    padding: 1rem;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.kbli-code:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+/* ==================== 
+   CARD SECTION
+==================== */
+.card-section {
+    width: 100%;
+    margin-bottom: 2.5rem;
+}
+
+/* Remove extra space after the final section */
+.tab-content>div:last-child .card-section {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    font-weight: 600;
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 1rem;
+    text-align: justify;
+}
+
+
+
+
+
+/* ==================== 
+   REQUIREMENT LIST
+==================== */
+.requirement-category {
+    position: relative;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(180deg, var(--bg-white) 0%, #f4f7fb 100%);
+    box-shadow: var(--shadow-sm);
+}
+
+.requirement-category::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    border-radius: 10px 0 0 10px;
+}
+
+.category-header {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.requirement-list {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.requirement-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.requirement-letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    background-color: var(--secondary-color);
+    color: var(--bg-white);
+    border-radius: 50%;
+    font-weight: 600;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+.requirement-text {
+    flex: 1;
+    padding-top: 0.25rem;
+}
+
+.requirement-text p {
+    color: var(--text-dark);
+    line-height: 1.75;
+    margin: 0;
+    text-align: justify;
+}
+
+.category-header h3 {
+    text-align: justify;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.8;
+    margin: 0;
+    color: var(--text-dark);
+    padding-left: 1.05em;
+    text-indent: -1.05em;
+}
+
+/* ==================== 
+   RESPONSIVE DESIGN
+==================== */
+@media (max-width: 768px) {
+    .header {
+        padding: 2rem 1rem;
+        margin-left: 0px;
+    }
+
+    .header-title {
+        font-size: 1.75rem;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .tab-content {
+        padding: 0;
+    }
+
+    .legal-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .legal-card {
+        padding: 1.25rem;
+        gap: 1.25rem;
+    }
+
+    .legal-number {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+
+    .legal-content h3 {
+        font-size: 0.95rem;
+    }
+
+    .legal-content p {
+        font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+    }
+
+    .kbli-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 0.875rem;
+    }
+
+    .kbli-code {
+        padding: 0.875rem;
+        font-size: 0.85rem;
+    }
+
+    .requirement-item {
+        gap: 1rem;
+    }
+
+    .requirement-category {
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .category-header {
+        display: block;
+        margin-bottom: 0.75rem;
+    }
+
+    .category-header h3 {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        padding-left: 1.3em;
+        text-indent: -1.3em;
+    }
+
+    .requirement-list {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .requirement-letter {
+        min-width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 1.5rem 1rem;
+        margin-left: 0px;
+    }
+
+    .header-title {
+        font-size: 1.0rem;
+        margin-left: 0;
+    }
+
+    .main-content {
+        padding: 0.5rem;
+    }
+
+    .tab-content {
+        padding: 0;
+    }
+
+    .legal-card {
+        padding: 1rem;
+        gap: 1rem;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .legal-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        margin: 0 auto;
+    }
+
+    .legal-content h3 {
+        font-size: 0.9rem;
+    }
+
+    .legal-content p {
+        font-size: 0.85rem;
+    }
+
+    .kbli-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .kbli-code {
+        padding: 0.75rem;
+        font-size: 0.75rem;
+        word-break: break-word;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        padding-left: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .requirement-category {
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+    }
+
+    .requirement-category::before {
+        width: 4px;
+    }
+
+    .category-header {
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .category-header h3 {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        padding-left: 1.3em;
+        text-indent: -1.3em;
+    }
+
+    .requirement-list {
+        padding: 0.75rem;
+        gap: 0.75rem;
+        border-radius: 6px;
+    }
+
+    .requirement-item {
+        gap: 0.75rem;
+        align-items: flex-start;
+    }
+
+    .requirement-letter {
+        min-width: 28px;
+        height: 28px;
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+    }
+
+    .requirement-text p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+}
+
+/* ==================== 
+   PRINT STYLES
+==================== */
+@media print {
+    .header {
+        page-break-after: avoid;
+    }
+
+    .requirement-category {
+        page-break-inside: avoid;
+    }
+
+    .tab-content {
+        box-shadow: none;
+        border: 1px solid var(--border-color);
+    }
+}
+
+/* Child numeric items (e.g., "1)") are slightly indented to show nesting */
+.requirement-item.child-number {
+    margin-left: 3rem;
+}
+
+.requirement-item.child-number .requirement-letter {
+    background: none;
+    border-radius: 0;
+    min-width: auto;
+    width: 8px;
+    height: 8px;
+    background-color: #000000;
+    font-size: 0;
+    margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .requirement-item.child-number {
+        margin-left: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .requirement-item.child-number {
+        margin-left: 2rem;
+    }
+}
